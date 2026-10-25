@@ -75,6 +75,7 @@
       "ispell"
       "libxml2"
       "mariadb"
+      "opencode"
       "osmium-tool"
       "oven-sh/bun/bun"
       "pandoc"

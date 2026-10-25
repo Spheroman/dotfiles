@@ -88,6 +88,7 @@
     fastfetch
     glow
     hugo
+    libxkbcommon
     # git / github  (gh comes from programs.gh, above)
     # dev
     supabase-cli # newgit's supabase template test runs `supabase init`
