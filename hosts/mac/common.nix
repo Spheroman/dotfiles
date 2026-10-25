@@ -24,6 +24,11 @@
   # Make zsh a system shell so /etc/zshrc sources home-manager session vars.
   programs.zsh.enable = true;
 
+  # Link lib/ into the profiles too, so /etc/profiles/per-user/<user>/lib has
+  # home.packages' libraries (libxkbcommon) for builds outside Nix to link
+  # against, e.g. macwayland's .cargo/config.toml.
+  environment.pathsToLink = [ "/lib" ];
+
   # Touch ID for sudo. nix-darwin owns /etc/pam.d/sudo_local (a symlink into
   # the store), so tools that edit that file in place, like the sudo-touchid
   # formula, get overwritten on every rebuild.
