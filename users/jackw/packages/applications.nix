@@ -12,7 +12,7 @@
     noson
 
     # Productivity
-    libreoffice-fresh
+    onlyoffice-desktopeditors
     hunspell
     hunspellDicts.en-us
     obsidian

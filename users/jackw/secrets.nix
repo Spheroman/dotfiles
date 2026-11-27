@@ -26,7 +26,7 @@ in
 
     secrets =
       lib.genAttrs (map (n: "env/${n}") envSecrets) (_: { })
-      // lib.genAttrs [ "ssh/id_ed25519" "ssh/id_ed25519_work" ] (name: {
+      // lib.genAttrs [ "ssh/id_ed25519" "ssh/id_ed25519_work" "ssh/id_ed25519_explorer" ] (name: {
         # id_ed25519 keeps its own passphrase inside the encrypted blob.
         path = "${config.home.homeDirectory}/.${name}";
         mode = "0600";
@@ -36,6 +36,7 @@ in
   # Public halves aren't secret; tracked as plain files.
   home.file.".ssh/id_ed25519.pub".source = ../../secrets/id_ed25519.pub;
   home.file.".ssh/id_ed25519_work.pub".source = ../../secrets/id_ed25519_work.pub;
+  home.file.".ssh/id_ed25519_explorer.pub".source = ../../secrets/id_ed25519_explorer.pub;
 
   programs.zsh.initContent = lib.mkAfter (lib.concatMapStrings (n: ''
     [[ -r ${config.sops.secrets."env/${n}".path} ]] && export ${n}="$(<${config.sops.secrets."env/${n}".path})"

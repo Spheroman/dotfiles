@@ -26,6 +26,10 @@
     HOMEBREW_PREFIX = "/opt/homebrew";
     HOMEBREW_CELLAR = "/opt/homebrew/Cellar";
     HOMEBREW_REPOSITORY = "/opt/homebrew";
+    # Android SDK root: the android-commandlinetools cask (hosts/mac/personal.nix)
+    # puts cmdline-tools here, and `sdkmanager` installs the rest alongside.
+    # Flutter and Gradle find the SDK through this.
+    ANDROID_HOME = "/opt/homebrew/share/android-commandlinetools";
   };
   # These go into hm-session-vars (sourced before .zshrc), so `mise activate`
   # in .zshrc prepends its shims AFTER homebrew and wins (e.g. mise node over
@@ -35,7 +39,7 @@
     "$HOME/Library/pnpm/bin" # pnpm binary lives here in this install layout
     "$HOME/.lmstudio/bin"
     "$HOME/.pub-cache/bin"
-    "$HOME/.local/bin" # Claude Code's native installer (self-updating)
+    "$HOME/.local/bin" # Claude Code / Antigravity CLI native installers (self-updating)
     "/opt/homebrew/bin"
     "/opt/homebrew/sbin"
   ];
@@ -91,6 +95,10 @@
     libxkbcommon
     # git / github  (gh comes from programs.gh, above)
     # dev
+    # CocoaPods from nix rather than a gem: a gem lives in a mise Ruby, and
+    # that Ruby links Homebrew's openssl, which zap cleanup can remove from
+    # under it (it did, breaking `pod`). Flutter iOS builds need `pod`.
+    cocoapods
     supabase-cli # newgit's supabase template test runs `supabase init`
     # archives
     zip

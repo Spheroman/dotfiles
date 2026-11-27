@@ -98,20 +98,28 @@
       "postman"
       "docker-desktop"
       "utm"
+      # vmware-fusion omitted: Homebrew dropped the cask once Broadcom put the
+      # download behind a support-portal login. Install it by hand (free, for
+      # the ROS 2 / Gazebo VM: its Linux guests get OpenGL 4.3 on Metal). zap
+      # cleanup leaves it alone since brew never installed it.
       # browsers
       "google-chrome"
       "zen"
       "helium-browser"
+      "aside"
       # ai / tooling  (Claude Code uses its native installer in ~/.local/bin,
       # not the claude-code cask: zapping that cask deletes ~/.claude.json and
-      # the native install along with it)
+      # the native install along with it. Antigravity CLI likewise uses its
+      # self-updating installer, `curl -fsSL https://antigravity.google/cli/install.sh | bash`
+      # -> ~/.local/bin/agy; the antigravity-cli cask disables auto-update.)
+      "claude" # desktop app; its zap only touches ~/Library, not ~/.claude*
       "codex"
       "codex-app"
       "t3-code"
       "lm-studio"
       # productivity / notes
       "obsidian"
-      "libreoffice"
+      "onlyoffice"
       "basictex"
       "launchcontrol"
       # communication
@@ -132,6 +140,8 @@
       "linearmouse"
       "logi-options+"
       "shottr"
+      "thaw" # menu bar icon manager
+      "stats" # menu bar system monitor
       "keka"
       "grandperspective"
       "raspberry-pi-imager"
@@ -167,10 +177,20 @@
   #
   # borders is deliberately absent — aerospace.toml already launches it via
   # `after-startup-command`, and a second agent would start it twice.
+  #
+  # So is stats: it re-registers itself to launch at login even with that
+  # setting turned off, so an agent here would only add a second launcher.
   launchd.user.agents = {
     aerospace = {
       serviceConfig = {
         ProgramArguments = [ "/Applications/AeroSpace.app/Contents/MacOS/AeroSpace" ];
+        RunAtLoad = true;
+        ProcessType = "Interactive";
+      };
+    };
+    thaw = {
+      serviceConfig = {
+        ProgramArguments = [ "/Applications/Thaw.app/Contents/MacOS/Thaw" ];
         RunAtLoad = true;
         ProcessType = "Interactive";
       };

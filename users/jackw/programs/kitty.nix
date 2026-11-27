@@ -28,9 +28,8 @@
       macos_titlebar_color = "background";
       macos_quit_when_last_window_closed = true;
 
-      # Slightly see-through, with the desktop blurred behind it.
+      # Slightly see-through. No blur: WindowServer computes it on the GPU.
       background_opacity = "0.82";
-      background_blur = 24;
 
       # Palette
       background = "#1d1f27";
