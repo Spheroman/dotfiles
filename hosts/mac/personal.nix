@@ -165,10 +165,10 @@ in
     ProcessType = "Interactive";
   };
 
-  # Bayesian transit app: pull finished feed recordings from the Fly.io
-  # recorder every 15 minutes (and at login/wake), then delete them there
-  # once verified. Repo: ~/Documents/bayesian transit app (README, "Deploy to
-  # Fly.io"). Not nix-built: the binary comes from
+  # Bayesian transit app: pull finished feed recordings from the recorder on
+  # the Hetzner server every 15 minutes (and at login/wake), then delete them
+  # there once verified. Repo: ~/Documents/bayesian transit app
+  # (backend/deploy/hetzner). Not nix-built: the binary comes from
   # `backend/scripts/install-rtsync.sh` into ~/.local/bin, and the token
   # lives in ~/.config/bayesian-transit/sync-token. Nix leaves both alone.
   # Data goes to ~/bayesian-transit-data: macOS blocks background jobs from
@@ -176,7 +176,7 @@ in
   launchd.user.agents.bayesian-transit-rtsync.serviceConfig = {
     ProgramArguments = [
       "/Users/${username}/.local/bin/bayesian-transit-rtsync"
-      "-url" "https://bt-recorder-3f0ca9.fly.dev"
+      "-url" "https://recorder.159-69-27-31.sslip.io"
       "-dest" "/Users/${username}/bayesian-transit-data"
       "-token-file" "/Users/${username}/.config/bayesian-transit/sync-token"
     ];
