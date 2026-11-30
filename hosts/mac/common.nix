@@ -80,7 +80,7 @@
       "ispell"
       "libxml2"
       "mariadb"
-      "opencode"
+      "pi-coding-agent"
       "osmium-tool"
       "oven-sh/bun/bun"
       "pandoc"
