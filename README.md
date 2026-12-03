@@ -6,6 +6,20 @@ MacBook, and any new PC, nix-darwin + home-manager on the Apple Silicon Macs.
 See [STRUCTURE.md](STRUCTURE.md) for how the repo is laid out and where a given
 setting belongs.
 
+> **Existing machines: restore the age key before pulling past `39da302`.**
+> Secrets are now encrypted to a new post-quantum age key, so a machine
+> still holding the old one fails at its next rebuild. Restore the new key
+> from the repo first (it asks for the passphrase), then pull and rebuild:
+>
+> ```bash
+> git -C <repo> fetch && git -C <repo> show @{u}:secrets/age-identity.age > /tmp/age-identity.age
+> (umask 077; nix shell nixpkgs#age -c age -d -o ~/.config/sops/age/keys.txt /tmp/age-identity.age)
+> rm /tmp/age-identity.age
+> ```
+>
+> `<repo>` is `/etc/nixos` on NixOS and `~/dotfiles` on the Macs. If a machine
+> pulled first and its rebuild failed, run the same commands and rebuild again.
+
 ## Machines
 
 | Flake attr | Machine | Notes |
