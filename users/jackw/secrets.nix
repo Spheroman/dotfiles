@@ -2,9 +2,12 @@
 # sops-nix (home-manager module), shared by NixOS and the Macs.
 #
 # Encrypted values live in secrets/secrets.yaml; recipients are in .sops.yaml.
-# Decryption key: ~/.config/sops/age/keys.txt. It is NOT in this repo. Back it
-# up somewhere else (password manager), or the secrets are unrecoverable.
-# Every machine uses the same age key, so a new one just needs it copied in.
+# Decryption key: ~/.config/sops/age/keys.txt, a post-quantum age key. The
+# repo carries it only passphrase-encrypted, in secrets/age-identity.age
+# (scrypt; symmetric, so safe to publish with a strong passphrase). Every
+# machine uses the same key; a new one restores it per README.md. If the key
+# changes, reseal it:
+#   grep '^AGE-SECRET-KEY-PQ-' ~/.config/sops/age/keys.txt | age -p -o secrets/age-identity.age
 #
 # Edit secrets:   sops secrets/secrets.yaml   (from the repo root)
 # Add a token:    add it under `env:` in the yaml, then add its name to

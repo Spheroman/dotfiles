@@ -1,5 +1,6 @@
 # sops: which keys can decrypt which files. Private key lives at
-# ~/.config/sops/age/keys.txt (NOT in this repo; back it up separately).
+# ~/.config/sops/age/keys.txt; a passphrase-encrypted copy is in
+# secrets/age-identity.age (see users/jackw/secrets.nix).
 # One key, shared by every machine (NixOS and the Macs). It's a post-quantum
 # hybrid (ML-KEM-768 + X25519) age key, made with `age-keygen -pq`, so the
 # ciphertext published in this public repo can't be harvested now and

@@ -85,8 +85,16 @@ At the end it asks for a root password. Then `reboot`.
   `sudo chown -R jackw /etc/nixos`.
 - Run `gh auth login`. Git reaches GitHub over HTTPS with gh as the
   credential helper.
-- Copy the age key to `~/.config/sops/age/keys.txt` (mode 600) so sops-nix
-  can install the SSH keys and tokens; see `users/jackw/secrets.nix`.
+- Restore the age key so sops-nix can install the SSH keys and tokens (see
+  `users/jackw/secrets.nix`). It's in the repo, encrypted with a passphrase;
+  this asks for it:
+
+  ```bash
+  mkdir -p ~/.config/sops/age
+  (umask 077; nix shell nixpkgs#age -c age -d -o ~/.config/sops/age/keys.txt /etc/nixos/secrets/age-identity.age)
+  ```
+
+  Then `rebuild` once more so the secrets land.
 - Give the machine its own host rather than committing its hardware config
   into `hosts/generic`, which has to stay a template: copy `hosts/generic` to
   `hosts/<name>`, move `hardware-configuration.nix` there, set
@@ -140,7 +148,17 @@ cd ~/dotfiles && git checkout darwin
 
 The path matters: the `rebuild` alias points at `~/dotfiles`.
 
-### 5. First switch
+### 5. Age key
+
+sops-nix needs it at the first switch to install the SSH keys and tokens. It's
+in the repo, encrypted with a passphrase; this asks for it:
+
+```bash
+mkdir -p ~/.config/sops/age
+(umask 077; nix shell nixpkgs#age -c age -d -o ~/.config/sops/age/keys.txt ~/dotfiles/secrets/age-identity.age)
+```
+
+### 6. First switch
 
 `darwin-rebuild` isn't on `PATH` until the first generation exists, so run it
 out of the flake. Substitute the right host attr.
@@ -152,7 +170,7 @@ sudo nix run nix-darwin -- switch --flake ~/dotfiles#work         # card store
 
 Afterwards, `rebuild` (aliased per host) handles every subsequent change.
 
-### 6. Post-install
+### 7. Post-install
 
 - `gh auth login` — git uses HTTPS with the `gh`/osxkeychain credential helper;
   there's no SSH key on the Macs.
