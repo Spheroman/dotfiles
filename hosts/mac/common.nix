@@ -29,6 +29,15 @@
   # against, e.g. macwayland's .cargo/config.toml.
   environment.pathsToLink = [ "/lib" ];
 
+  # Post-quantum SSH key exchange. Apple's /etc/ssh/crypto.conf (included from
+  # 100-macos.conf) puts classical ecdh-sha2-nistp256 first, so ssh negotiates
+  # it even with servers that offer ML-KEM. ssh_config keeps the first value
+  # it sees, and 000- sorts before 100-, so this wins. `^` moves the PQ hybrids
+  # to the front and keeps the rest as fallbacks for old servers.
+  environment.etc."ssh/ssh_config.d/000-pq-kex.conf".text = ''
+    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+  '';
+
   # Touch ID for sudo. nix-darwin owns /etc/pam.d/sudo_local (a symlink into
   # the store), so tools that edit that file in place, like the sudo-touchid
   # formula, get overwritten on every rebuild.
