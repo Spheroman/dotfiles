@@ -29,13 +29,14 @@
   # against, e.g. macwayland's .cargo/config.toml.
   environment.pathsToLink = [ "/lib" ];
 
-  # Post-quantum SSH key exchange. Apple's /etc/ssh/crypto.conf (included from
-  # 100-macos.conf) puts classical ecdh-sha2-nistp256 first, so ssh negotiates
-  # it even with servers that offer ML-KEM. ssh_config keeps the first value
-  # it sees, and 000- sorts before 100-, so this wins. `^` moves the PQ hybrids
-  # to the front and keeps the rest as fallbacks for old servers.
+  # Post-quantum SSH key exchange only. Apple's /etc/ssh/crypto.conf (included
+  # from 100-macos.conf) puts classical ecdh-sha2-nistp256 first, so ssh
+  # negotiates it even with servers that offer ML-KEM. ssh_config keeps the
+  # first value it sees, and 000- sorts before 100-, so this wins. No classical
+  # fallback: a server that can't do a PQ hybrid fails to connect rather than
+  # silently using ECDH (any OpenSSH >= 9.0 server is fine).
   environment.etc."ssh/ssh_config.d/000-pq-kex.conf".text = ''
-    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
   '';
 
   # Touch ID for sudo. nix-darwin owns /etc/pam.d/sudo_local (a symlink into

@@ -1,6 +1,6 @@
 # hosts/minimal/default.nix
 # Minimal TTY-only configuration for emergency recovery
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -15,7 +15,12 @@
   # Enable SSH for remote recovery
   services.openssh = {
     enable = true;
-    settings.PermitRootLogin = "yes";
+    # Recovery image: root may log in, and since root has no authorized key
+    # here, a password alone has to work. modules/core's key exchange (PQ
+    # only) still applies; its "key AND password" rule becomes "password,
+    # with or without a key". Never a key alone.
+    settings.PermitRootLogin = lib.mkForce "yes";
+    settings.AuthenticationMethods = lib.mkForce "publickey,password password";
   };
 
   # Basic recovery packages

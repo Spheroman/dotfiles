@@ -2,6 +2,14 @@
 # Core system configuration shared across all hosts
 { config, pkgs, ... }:
 
+let
+  # Hybrid ML-KEM / NTRU Prime + X25519 only; any OpenSSH >= 9.0 has these.
+  pqKex = [
+    "mlkem768x25519-sha256"
+    "sntrup761x25519-sha512"
+    "sntrup761x25519-sha512@openssh.com"
+  ];
+in
 {
   # Localization
   time.timeZone = "America/Los_Angeles";
@@ -82,7 +90,22 @@
 
   # Services
   services.printing.enable = true;
-  services.openssh.enable = true;
+  # SSH, assuming RSA/ECC can be broken (see hosts/mac/common.nix too):
+  # - key exchange is PQ hybrid only, so recorded sessions stay sealed;
+  # - login needs the key AND the account password, because an Ed25519 key
+  #   (OpenSSH has no PQ signature keys yet) could be forged from its public
+  #   half, which is published on GitHub. The password is not.
+  services.openssh = {
+    enable = true;
+    settings = {
+      KexAlgorithms = pqKex;
+      AuthenticationMethods = "publickey,password";
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  programs.ssh.kexAlgorithms = pqKex;
   # Logitech devices (nixpkgs module; replaces the old Solaar-Flake input)
   programs.solaar = {
     enable = true;
