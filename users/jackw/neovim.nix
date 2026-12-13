@@ -38,8 +38,8 @@
       lazygit  # Optional: git UI
     ]
     # Treesitter needs a C compiler; clipboard tooling differs per platform.
-    ++ lib.optionals pkgs.stdenv.isLinux [ gcc wl-clipboard ]
-    ++ lib.optionals pkgs.stdenv.isDarwin [ clang ];
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ gcc wl-clipboard ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [ clang ];
   };
 
   # LazyVim configuration files

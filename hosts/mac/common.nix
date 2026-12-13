@@ -155,7 +155,7 @@
       "keka"
       "grandperspective"
       "raspberry-pi-imager"
-      "balenaetcher"
+      "etcher"
       # 3d printing / making  (autodesk-fusion omitted: its installer can't run
       # unattended via brew bundle — install it manually)
       "orcaslicer"
