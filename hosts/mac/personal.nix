@@ -41,6 +41,8 @@ in
       "swiftbar"
       # tailnet client; signs in as a user device (see ~/work/machines/tailscale)
       "tailscale-app"
+      # Cloudflare WARP (1.1.1.1 VPN client)
+      "cloudflare-warp"
     ];
   };
 
